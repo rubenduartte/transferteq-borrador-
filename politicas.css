@@ -7,7 +7,7 @@
 
 /* ---------- policies page: a document to read ---------- */
 .pol-hero { position: relative; isolation: isolate; padding-top: var(--space-3xl); }
-.pol-hero::after { content: ""; position: absolute; z-index: -1; inset: 0 max(var(--space-xs), calc(50% - var(--container) / 2)); border-inline: 1px dashed var(--color-rule-2); pointer-events: none; }
+.pol-hero::after { content: ""; position: absolute; z-index: -1; inset: 0 max(var(--space-xs), calc(50% - var(--container) / 2)); border-inline: 1px dashed var(--color-rule); pointer-events: none; }
 .pol-hero .container { display: grid; gap: var(--space-lg); padding-bottom: var(--space-2xl); }
 .pol-crumb { font: 400 var(--text-xs)/1 var(--font-mono); color: var(--color-muted); }
 .pol-crumb a { color: var(--color-ink-2); }

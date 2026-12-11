@@ -13,11 +13,11 @@
   --font-body: "Geist", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  --color-paper: oklch(96.4% 0.004 90);
-  --color-paper-2: oklch(93.6% 0.005 90);
-  --color-card: oklch(99% 0.002 90);
-  --color-rule: oklch(86% 0.006 90);
-  --color-rule-2: oklch(78% 0.008 90);
+  --color-paper: oklch(96.6% 0.0015 260);
+  --color-paper-2: oklch(94.4% 0.002 260);
+  --color-card: oklch(99% 0.001 260);
+  --color-rule: oklch(89.5% 0.002 260);
+  --color-rule-2: oklch(84% 0.003 260);
   --color-ink: oklch(19% 0.004 90);
   --color-ink-2: oklch(36% 0.005 90);
   --color-muted: oklch(47% 0.006 90);
@@ -25,6 +25,10 @@
   --color-blue: oklch(42% 0.11 254);
   --color-blue-2: oklch(34% 0.1 258);
   --color-blue-deep: oklch(27% 0.08 260);
+  --color-royal: oklch(44% 0.135 258);
+  --color-royal-deep: oklch(30% 0.115 262);
+  --color-mist: oklch(91.5% 0.008 262);
+  --color-mist-edge: oklch(95% 0.005 262);
   --color-blue-bright: oklch(63% 0.17 255);
   --tone-steel: oklch(66% 0.03 250);
   --tone-teal: oklch(68% 0.09 190);
@@ -58,7 +62,7 @@
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   --denim: repeating-linear-gradient(-58deg, color-mix(in oklab, var(--color-blue-ink) 16%, transparent) 0 1px, transparent 1px 3px), repeating-linear-gradient(32deg, color-mix(in oklab, var(--color-night) 30%, transparent) 0 1px, transparent 1px 4px);
   --denim-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1 0.18' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --twill: repeating-linear-gradient(-58deg, color-mix(in oklab, var(--color-ink) 6%, transparent) 0 1px, transparent 1px 3px), repeating-linear-gradient(32deg, color-mix(in oklab, var(--color-card) 70%, transparent) 0 1px, transparent 1px 4px);
+  --twill: repeating-linear-gradient(-58deg, color-mix(in oklab, var(--color-ink) 3.5%, transparent) 0 1px, transparent 1px 3px), repeating-linear-gradient(32deg, color-mix(in oklab, var(--color-card) 70%, transparent) 0 1px, transparent 1px 4px);
   --stage-1: oklch(66% 0.13 255);
   --stage-2: oklch(64% 0.1 125);
   --stage-3: oklch(70% 0.01 90);
@@ -71,7 +75,7 @@
   --text-title: clamp(1.5rem, 1vw + 1rem, 2rem);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-micro: 140ms; --dur-short: 240ms;
-  --container: 1280px; --gutter: 48px; --gap-columns: 32px; --section-gap: 144px;
+  --container: 1280px; --rail: max(var(--space-md), calc((50% - var(--container) / 2) * 0.6)); --gutter: 48px; --gap-columns: 32px; --section-gap: 144px;
   --radius: 4px;
   --z-sticky: 300; --z-tooltip: 600;
 }
@@ -113,6 +117,10 @@ a:hover { text-decoration-color: var(--color-accent); }
 
 /* ---------- bar ---------- */
 .bar { position: sticky; top: 0; z-index: var(--z-sticky); background: var(--twill), var(--grain-soft), var(--color-paper); border-bottom: 1px dashed var(--color-rule); }
+/* the outer pair of page rails, and the bar set out to them */
+body::before, .bar::before { content: ""; position: fixed; z-index: -1; inset: 0 var(--rail); border-inline: 1px dashed var(--color-rule); pointer-events: none; }
+.bar::before { position: absolute; z-index: 0; }
+.bar .container { position: relative; max-width: none; padding-inline: calc(var(--rail) + var(--space-lg)); }
 .bar-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 72px; }
 .wordmark { font: 500 1.5rem/1 var(--font-display); color: var(--color-ink); text-decoration: none; letter-spacing: -0.02em; }
 .wordmark span { color: var(--color-accent); }
@@ -126,7 +134,7 @@ a:hover { text-decoration-color: var(--color-accent); }
 .hero { padding-top: var(--space-2xl); border-bottom: 1px dashed var(--color-rule); }
 /* the page frame: dashed guides at the container edges through the light sections */
 .hero, .own, .tabs-sec, .about { position: relative; isolation: isolate; }
-.hero::after, .own::after, .tabs-sec::after, .about::after { content: ""; position: absolute; z-index: -1; inset: 0 max(var(--space-xs), calc(50% - var(--container) / 2)); border-inline: 1px dashed var(--color-rule-2); pointer-events: none; }
+.hero::after, .own::after, .tabs-sec::after, .about::after { content: ""; position: absolute; z-index: -1; inset: 0 max(var(--space-xs), calc(50% - var(--container) / 2)); border-inline: 1px dashed var(--color-rule); pointer-events: none; }
 .hero-text { display: grid; justify-items: center; gap: var(--space-lg); text-align: center; }
 .hero h1 { max-width: 21ch; font-size: var(--text-display); letter-spacing: -0.035em; line-height: 0.98; }
 .hero .lead { max-width: 60ch; font-size: var(--text-md); line-height: 1.55; color: var(--color-muted); }
@@ -211,6 +219,12 @@ a:hover { text-decoration-color: var(--color-accent); }
 .stage-list b { font: 400 clamp(2rem, 2.2vw + 1rem, 3.25rem)/1 var(--font-display); letter-spacing: -0.02em; color: var(--color-ink); }
 .stage-list span { font-size: var(--text-sm); line-height: 1.5; max-width: 26ch; }
 .stages { border-bottom: 1px dashed var(--color-rule); }
+@media (min-width: 85.01rem) {
+  .stages .container { max-width: none; padding-inline: var(--rail); }
+  .stage-list li:first-child { border-inline-start: 0; }
+  .stage-list li:last-child { border-inline-end: 0; }
+  .stage-meta { border-inline: 0; }
+}
 
 /* ---------- what you already have ---------- */
 .own { padding-block: var(--section-gap); }
@@ -228,8 +242,8 @@ a:hover { text-decoration-color: var(--color-accent); }
 .band-head p { font-size: var(--text-lg); line-height: 1.55; max-width: 46ch; }
 
 .band--blue { position: relative; isolation: isolate; padding-block: calc(var(--section-gap) + var(--space-2xl)) calc(var(--section-gap) + var(--space-3xl)); background: linear-gradient(var(--color-paper) 0px 8px, var(--color-blue) 8px 10px, var(--color-paper) 10px 18px, var(--color-blue) 18px 21px, var(--color-paper) 21px 27px, var(--color-blue) 27px 31px, var(--color-paper) 31px 36px, var(--color-blue) 36px 42px, var(--color-paper) 42px 45px, var(--color-blue) 45px 53px, var(--color-paper) 53px 55px, var(--color-blue) 55px 65px, var(--color-paper) 65px 66px, var(--color-blue) 66px 78px) top / 100% 78px no-repeat, linear-gradient(var(--color-blue-2) 0px 12px, var(--color-night) 12px 13px, var(--color-blue-2) 13px 23px, var(--color-night) 23px 25px, var(--color-blue-2) 25px 33px, var(--color-night) 33px 36px, var(--color-blue-2) 36px 42px, var(--color-night) 42px 47px, var(--color-blue-2) 47px 52px, var(--color-night) 52px 58px, var(--color-blue-2) 58px 61px, var(--color-night) 61px 69px, var(--color-blue-2) 69px 71px, var(--color-night) 71px 81px) bottom / 100% 81px no-repeat, radial-gradient(120% 80% at 70% 0%, var(--color-blue) 0%, var(--color-blue-2) 70%); background-color: var(--color-blue-2); color: var(--color-blue-muted); }
-/* fabric: a fine twill and a stretched grain over the blue, like denim; it stops short of the striped edges */
-.band--blue::before { content: ""; position: absolute; inset: 78px 0 81px; z-index: -1; pointer-events: none; opacity: 0.9; mix-blend-mode: overlay;
+/* fabric: a fine twill and a stretched grain over the blue, like denim, down through the bottom stripes */
+.band--blue::before { content: ""; position: absolute; inset: 78px 0 0; z-index: -1; pointer-events: none; opacity: 0.9; mix-blend-mode: overlay;
   background:
     repeating-linear-gradient(-58deg, color-mix(in oklab, var(--color-blue-ink) 34%, transparent) 0 1px, transparent 1px 3px),
     repeating-linear-gradient(32deg, color-mix(in oklab, var(--color-night) 40%, transparent) 0 1px, transparent 1px 4px),
@@ -400,12 +414,16 @@ html:not(.js) .tablist { display: none; }
 .tablist button:focus-visible { outline-offset: -4px; outline-color: var(--color-focus); }
 .tabpanel { order: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: var(--space-2xl); border: 1px solid var(--color-rule-2); }
 html:not(.js) .tabpanel + .tabpanel { margin-top: var(--space-lg); }
-.tab-copy { display: grid; gap: var(--space-md); align-content: center; padding: var(--space-2xl); background: repeating-linear-gradient(-45deg, color-mix(in oklab, var(--color-ink) 3%, transparent) 0 1px, transparent 1px 4px), var(--grain-soft), var(--color-paper-2); }
+/* every panel sits in the same cell, so the card keeps the tallest one's size when the tab changes */
+.js .tabpanel { grid-area: 1 / 1; }
+.js .tablist { grid-area: 2 / 1; }
+.js .tabpanel[hidden] { display: grid !important; visibility: hidden; }
+.tab-copy { display: grid; gap: var(--space-md); align-content: center; padding: var(--space-2xl) var(--space-2xl) var(--space-2xl) calc(var(--space-2xl) + var(--space-lg)); background: repeating-linear-gradient(0deg, color-mix(in oklab, var(--color-ink) 3.5%, transparent) 0 1px, transparent 1px 3px), var(--grain-soft), linear-gradient(90deg, var(--color-mist-edge) 0 var(--space-lg), color-mix(in oklab, var(--color-ink) 8%, transparent) var(--space-lg) calc(var(--space-lg) + 1px), transparent calc(var(--space-lg) + 1px)), var(--color-mist); }
 .tab-k { font: 500 var(--text-xs)/1 var(--font-body); color: var(--color-ink-2); }
 .tabpanel h3 { font-size: var(--text-title); max-width: 22ch; }
 .tabpanel p { font-size: var(--text-md); line-height: 1.55; max-width: 48ch; }
-.tab-art { display: grid; place-items: center; padding: var(--space-2xl); min-height: 420px; color: var(--color-blue-ink); background: var(--denim), var(--denim-noise), radial-gradient(120% 90% at 30% 0%, var(--color-blue-bright) 0%, var(--color-blue) 45%, var(--color-blue-deep) 100%); background-blend-mode: normal, normal, overlay, normal; }
-.tab-frame { width: 100%; max-width: 460px; padding: var(--space-lg); border: 1px solid color-mix(in oklab, var(--color-blue-ink) 35%, transparent); background: var(--denim), var(--color-blue-deep); }
+.tab-art { display: grid; place-items: center; padding: var(--space-2xl); min-height: 420px; color: var(--color-blue-ink); background: repeating-linear-gradient(0deg, color-mix(in oklab, var(--color-blue-ink) 7%, transparent) 0 1px, transparent 1px 3px), var(--denim-noise), radial-gradient(90% 80% at 50% 40%, var(--color-royal) 0%, var(--color-royal-deep) 100%); background-blend-mode: normal, overlay, normal; }
+.tab-frame { width: 100%; max-width: 460px; padding: var(--space-lg); border: 1px solid color-mix(in oklab, var(--color-blue-ink) 45%, transparent); outline: 1px solid color-mix(in oklab, var(--color-blue-ink) 22%, transparent); outline-offset: calc(var(--space-sm) * -1); background: repeating-linear-gradient(0deg, color-mix(in oklab, var(--color-blue-ink) 5%, transparent) 0 1px, transparent 1px 3px), color-mix(in oklab, var(--color-blue-ink) 14%, transparent); }
 .tab-frame-k { margin-bottom: var(--space-md); padding-bottom: var(--space-sm); border-bottom: 1px dashed color-mix(in oklab, var(--color-blue-ink) 35%, transparent); font: 400 var(--text-sm)/1 var(--font-mono); color: var(--color-blue-ink); }
 .tab-art .ticks { border-top: 0; }
 .tab-art .ticks { display: grid; gap: var(--space-sm); border-top: 0; counter-reset: deliv; }
@@ -501,6 +519,11 @@ html:not(.js) .tabpanel + .tabpanel { margin-top: var(--space-lg); }
 
 /* ---------- draft note: only in the review copy ---------- */
 .draft-note { padding: var(--space-xs) var(--gutter); background: var(--stage-4); color: var(--color-ink); font: 500 var(--text-sm)/1.4 var(--font-body); text-align: center; }
+
+@media (max-width: 85rem) {
+  body::before, .bar::before { display: none; }
+  .bar .container { padding-inline: var(--gutter); }
+}
 
 /* ---------- footer ---------- */
 .footer { background: var(--color-night); color: var(--color-night-muted); border-top: 1px solid var(--color-night-rule); padding-top: var(--space-3xl); }
