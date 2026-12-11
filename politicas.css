@@ -1,0 +1,41 @@
+/* Hallmark · shape: Long Document (the policies page of the TransferTeQ redesign) · genre: modern-minimal · theme: custom (by request) · redesign: full
+ * hero: left serif head with version and date · nav: shared edge-aligned bar · footer: shared index columns on night · imagery: none, a document to read · signature: the stage bar under the title and a sticky index of the five policies
+ * axes: light/serif-sans/neutral · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, a policy text has no pictures, so the page leans on type and the index */
+/* Hallmark · waive 78 · políticas de transferencia tecnológica · los títulos de cada política son títulos de lectura dentro del documento, no cabezas de sección de una portada */
+@import url("styles.css");
+
+/* ---------- policies page: a document to read ---------- */
+.pol-hero { position: relative; isolation: isolate; padding-top: var(--space-3xl); }
+.pol-hero::after { content: ""; position: absolute; z-index: -1; inset: 0 max(var(--space-xs), calc(50% - var(--container) / 2)); border-inline: 1px dashed var(--color-rule-2); pointer-events: none; }
+.pol-hero .container { display: grid; gap: var(--space-lg); padding-bottom: var(--space-2xl); }
+.pol-crumb { font: 400 var(--text-xs)/1 var(--font-mono); color: var(--color-muted); }
+.pol-crumb a { color: var(--color-ink-2); }
+.pol-hero h1 { max-width: 18ch; font-size: var(--text-display); letter-spacing: -0.035em; line-height: 0.98; }
+.pol-hero .lead { max-width: 58ch; }
+.pol-meta { display: flex; flex-wrap: wrap; border: 1px dashed var(--color-rule-2); justify-self: start; }
+.pol-meta div { display: grid; gap: var(--space-2xs); padding: var(--space-sm) var(--space-lg); }
+.pol-meta div + div { border-inline-start: 1px dashed var(--color-rule-2); }
+.pol-meta dt { font: 400 var(--text-xs)/1 var(--font-mono); color: var(--color-muted); }
+.pol-meta dd { color: var(--color-ink); }
+.pol-body { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: var(--space-3xl); padding-block: var(--section-gap); }
+.pol-toc { position: sticky; top: 104px; align-self: start; }
+.pol-toc-k { margin-bottom: var(--space-sm); padding-bottom: var(--space-sm); border-bottom: 1px dashed var(--color-rule-2); font: 400 var(--text-xs)/1 var(--font-mono); color: var(--color-muted); }
+.pol-toc ol { list-style: none; counter-reset: toc; }
+.pol-toc li { counter-increment: toc; }
+.pol-toc a { display: flex; gap: var(--space-sm); align-items: center; min-height: 40px; color: var(--color-muted); text-decoration: none; font-size: var(--text-sm); }
+.pol-toc a::before { content: counter(toc, decimal-leading-zero); font: 400 var(--text-xs)/1 var(--font-mono); }
+.pol-toc a:hover, .pol-toc a[aria-current] { color: var(--color-ink); }
+.pol-toc a[aria-current]::before { color: var(--stage-1); }
+.pol-doc { display: grid; gap: var(--space-2xl); max-width: 68ch; }
+.pol-sec { display: grid; gap: var(--space-md); padding-top: var(--space-xl); border-top: 1px dashed var(--color-rule-2); scroll-margin-top: 104px; }
+.pol-n { font: 400 var(--text-xs)/1 var(--font-mono); color: var(--color-muted); }
+.pol-sec h2 { font-size: var(--text-title); max-width: 30ch; }
+.pol-sec p:not(.pol-n) { max-width: 58ch; color: var(--color-ink-2); line-height: 1.65; }
+.pol-end { padding-top: var(--space-xl); border-top: 1px dashed var(--color-rule-2); font: 400 var(--text-xs)/1.6 var(--font-mono); color: var(--color-muted); }
+.pol-end a { margin-left: var(--space-sm); color: var(--color-ink-2); }
+
+@media (max-width: 60rem) {
+  .pol-body { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .pol-toc { position: static; }
+}
